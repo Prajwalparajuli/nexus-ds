@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <!-- Background circle -->
+  <rect width="256" height="256" rx="48" fill="#F9F8F4"/>
+  <!-- Bottom layer — widest -->
+  <path d="M32 192l96-42.7 96 42.7" stroke="#546A0B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle layer -->
+  <path d="M32 149.3l96-42.7 96 42.7" stroke="#546A0B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <!-- Upper layer -->
+  <path d="M32 106.7l96-42.7 96 42.7" stroke="#546A0B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <!-- Top accent layer -->
+  <path d="M64 74.7l64-32 64 32" stroke="#546A0B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"/>
+</svg>

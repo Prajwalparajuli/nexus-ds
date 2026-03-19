@@ -1,0 +1,146 @@
+/* ============================================
+   Nexus DS — Clean Sage Utilities
+   No ambient orbs, no noise, no glass
+   ============================================ */
+
+/* Subtle accent border — replaces gradient borders */
+.border-accent-bottom {
+  position: relative;
+}
+
+.border-accent-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: hsl(var(--border));
+}
+
+.border-accent-top {
+  position: relative;
+}
+
+.border-accent-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: hsl(var(--border));
+}
+
+/* Active Nav Indicator — sage green bar */
+.nav-active-bar {
+  position: relative;
+}
+
+.nav-active-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  border-radius: 0 4px 4px 0;
+  background: hsl(var(--primary));
+}
+
+/* Status Pill — flat, no glass */
+.glass-pill {
+  background: hsl(var(--surface-2));
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  padding: 4px 12px;
+}
+
+/* Sidebar Bottom Fade */
+.sidebar-fade {
+  position: relative;
+}
+
+.sidebar-fade::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to top, hsl(var(--sidebar-background)), transparent);
+  pointer-events: none;
+}
+
+/* Search Pill — flat */
+.search-pill {
+  background: hsl(var(--surface-1));
+  border: 1px solid hsl(var(--border));
+  transition: all 0.2s ease;
+}
+
+.search-pill:hover {
+  border-color: hsl(var(--primary) / 0.4);
+  background: hsl(var(--surface-2));
+}
+
+/* Kbd Key Styling */
+.kbd-premium {
+  background: hsl(var(--surface-2));
+  border: 1px solid hsl(var(--surface-4) / 0.5);
+  box-shadow: 0 1px 0 hsl(var(--surface-0) / 0.3);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Gradient accent top line — subtle sage */
+.gradient-accent-top {
+  position: relative;
+}
+
+.gradient-accent-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    hsl(var(--primary) / 0.4) 20%, 
+    hsl(var(--nexus-teal) / 0.4) 50%, 
+    hsl(var(--primary) / 0.2) 80%, 
+    transparent
+  );
+  border-radius: 999px 999px 0 0;
+}
+
+/* Backward compatibility — these are now no-ops */
+.noise-overlay,
+.ambient-orb,
+.ambient-orb--primary,
+.ambient-orb--secondary {
+  display: none;
+}
+
+/* Keep border-gradient-bottom/top as aliases */
+.border-gradient-bottom { position: relative; }
+.border-gradient-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: hsl(var(--border));
+}
+
+.border-gradient-top { position: relative; }
+.border-gradient-top::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: hsl(var(--border));
+}

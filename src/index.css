@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ========================
+       Nexus DS — Neutral Dark + Sage Accent
+       Inspired by dash6.webp
+       ======================== */
+    --background: 0 0% 9%;
+    --foreground: 0 0% 91%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 91%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 91%;
+    --primary: 105 20% 58%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 52%;
+    --accent: 105 20% 58%;
+    --accent-foreground: 0 0% 7%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 105 20% 55%;
+    --radius: 0.5rem;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 91%;
+    --sidebar-primary: 105 20% 58%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 85%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 105 20% 55%;
+    
+    /* Surface Layers (deepest → lightest) */
+    --surface-0: 0 0% 9%;
+    --surface-1: 0 0% 12%;
+    --surface-2: 0 0% 15%;
+    --surface-3: 0 0% 19%;
+    --surface-4: 0 0% 23%;
+
+    /* Semantic Colors — only these carry hue */
+    --nexus-sage: 105 20% 58%;
+    --nexus-forest: 153 25% 36%;
+    --nexus-teal: 165 30% 45%;
+    --nexus-sand: 30 35% 65%;
+    --nexus-terracotta: 14 58% 55%;
+    --nexus-stone: 0 0% 55%;
+
+    /* Legacy CSS-var aliases used by modal components */
+    --bg-primary: hsl(0 0% 12%);
+    --bg-secondary: hsl(0 0% 16%);
+    --border-subtle: hsl(0 0% 18%);
+    --text-primary: hsl(0 0% 91%);
+    --text-secondary: hsl(0 0% 72%);
+    --text-muted: hsl(0 0% 52%);
+  }
+
+  /* Light Theme — Granola-inspired warm cream + olive */
+  .light {
+    --background: 40 20% 97%;
+    --foreground: 0 0% 10%;
+    --card: 40 30% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 40 30% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 85 70% 25%;
+    --primary-foreground: 40 20% 98%;
+    --secondary: 40 15% 93%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 40 12% 93%;
+    --muted-foreground: 30 5% 42%;
+    --accent: 85 70% 25%;
+    --accent-foreground: 40 20% 98%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 35 12% 90%;
+    --input: 35 12% 90%;
+    --ring: 85 70% 25%;
+    
+    --sidebar-background: 40 18% 97%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 85 70% 25%;
+    --sidebar-primary-foreground: 40 20% 98%;
+    --sidebar-accent: 40 15% 93%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 35 12% 91%;
+    --sidebar-ring: 85 70% 25%;
+    
+    --surface-0: 40 20% 97%;
+    --surface-1: 40 30% 100%;
+    --surface-2: 40 18% 97%;
+    --surface-3: 40 15% 93%;
+    --surface-4: 35 12% 88%;
+
+    /* Nexus semantic — olive palette for light */
+    --nexus-sage: 85 70% 25%;
+    --nexus-forest: 85 50% 30%;
+    --nexus-teal: 145 25% 42%;
+    --nexus-sand: 35 40% 60%;
+    --nexus-terracotta: 14 55% 50%;
+    --nexus-stone: 35 8% 55%;
+
+    /* Legacy CSS-var aliases */
+    --bg-primary: hsl(40 30% 100%);
+    --bg-secondary: hsl(40 15% 93%);
+    --border-subtle: hsl(35 12% 90%);
+    --text-primary: hsl(0 0% 10%);
+    --text-secondary: hsl(30 5% 30%);
+    --text-muted: hsl(30 5% 42%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    height: 100%;
+    overflow: auto;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    height: 100%;
+    overflow: auto;
+  }
+
+  /* Granola-style serif headings in light mode */
+  .light h1,
+  .light h2,
+  .light h3 {
+    font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  
+  #root {
+    height: 100%;
+  }
+  
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  /* Focus Ring — sage accent */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.4);
+  }
+}
+
+@layer components {
+  /* ========================
+     Nexus Card System — Flat, 1px border, no glass
+     ======================== */
+  .nexus-card {
+    @apply rounded-xl;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .nexus-card-hover {
+    @apply nexus-card;
+    transition: all 0.25s ease;
+  }
+  
+  .nexus-card-hover:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    background: hsl(var(--surface-2));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Keep glass-card as alias for compatibility */
+  .glass-card {
+    @apply nexus-card;
+  }
+
+  .glass-card-hover {
+    @apply nexus-card-hover;
+  }
+
+  /* Elevated Surface */
+  .surface-elevated {
+    @apply rounded-xl;
+    background: hsl(var(--surface-2));
+    border: 1px solid hsl(var(--surface-4) / 0.5);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Sunken Surface (inputs / code blocks) */
+  .surface-sunken {
+    @apply rounded-lg;
+    background: hsl(var(--surface-0));
+    border: 1px solid hsl(var(--surface-4) / 0.3);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Code Block */
+  .code-block {
+    @apply surface-sunken p-4 font-mono text-sm;
+  }
+  
+  /* Status Indicators — using new palette */
+  .status-readonly {
+    color: hsl(var(--nexus-teal));
+    background: hsl(var(--nexus-teal) / 0.1);
+    border: 1px solid hsl(var(--nexus-teal) / 0.2);
+  }
+  
+  .status-warning {
+    color: hsl(var(--nexus-sand));
+    background: hsl(var(--nexus-sand) / 0.1);
+    border: 1px solid hsl(var(--nexus-sand) / 0.2);
+  }
+  
+  .status-error {
+    color: hsl(var(--nexus-terracotta));
+    background: hsl(var(--nexus-terracotta) / 0.1);
+    border: 1px solid hsl(var(--nexus-terracotta) / 0.2);
+  }
+  
+  /* Data Grid Cells */
+  .cell-modified {
+    background: hsl(var(--nexus-teal) / 0.15);
+    border-color: hsl(var(--nexus-teal) / 0.3);
+  }
+  
+  .cell-anomaly {
+    background: hsl(var(--nexus-sand) / 0.15);
+    border-color: hsl(var(--nexus-sand) / 0.3);
+  }
+  
+  /* ========================
+     Scrollbar — subtle
+     ======================== */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--surface-4) / 0.5);
+    border-radius: 999px;
+    transition: background 0.2s;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.4);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  
+  /* ========================
+     Animations — subtle, no glow
+     ======================== */
+  .animate-pulse-subtle {
+    animation: pulse-subtle 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-subtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(105 20% 60%) 0%, hsl(165 30% 45%) 100%);
+  }
+
+  .text-gradient-premium {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(105 25% 65%) 0%, hsl(105 30% 50%) 50%, hsl(165 25% 50%) 100%);
+  }
+  
+  .border-glow {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.15);
+  }
+
+  /* Granola-style pill button */
+  .btn-pill {
+    border-radius: 9999px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  /* Light mode — warmer scrollbar */
+  .light .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(35 12% 82% / 0.7);
+  }
+  .light .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.35);
+  }
+
+  /* Light mode — text gradient uses olive */
+  .light .text-gradient {
+    background-image: linear-gradient(135deg, hsl(85 60% 30%) 0%, hsl(145 25% 38%) 100%);
+  }
+  .light .text-gradient-premium {
+    background-image: linear-gradient(135deg, hsl(85 50% 35%) 0%, hsl(85 70% 28%) 50%, hsl(145 25% 38%) 100%);
+  }
+}
